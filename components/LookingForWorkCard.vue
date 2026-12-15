@@ -25,45 +25,6 @@
 
 <script>
 export default {
-  name: 'ExperienceCard',
-  props: {
-    company: {
-      type: String,
-      default: '',
-    },
-    imgSrc: {
-      type: String,
-      default: '',
-    },
-    ecRole: {
-      type: String,
-      default: '',
-    },
-    start: {
-      type: String,
-      required: true,
-    },
-    end: {
-      type: String,
-    },
-    location: {
-      type: String,
-      default: '',
-    },
-    showOnRight: {
-      type: Boolean,
-      default: false,
-    },
-    startExpanded: {
-      type: Boolean,
-      default: false,
-    },
-  },
-  data() {
-    return {
-      isExpanded: this.startExpanded,
-      accordionId: `${this.company}-${this.ecRole}`.replace(/\s/g, ''),
-    };
-  },
+  name: 'LookingForWorkCard',
 };
 </script>
