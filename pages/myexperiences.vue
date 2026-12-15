@@ -87,8 +87,8 @@ const experiences = [
         to a 3rd party CRM that reduced costs on every transactional SMS sent. To
         protect user privacy, I audited advertising payloads and stripped them of
         PII before they were sent to platform partners. I also launched full-stack
-        product features (web + backend + iOS) like "RSVP by QR Code", which created
-        a new way for parents to share their Shower invites and increased guest RSVP
+        product features (web + backend + iOS) like "RSVP by QR Code," which created
+        a new way for users to share their event invites and increased guest RSVP
         rate by 33%.`,
     ],
   },

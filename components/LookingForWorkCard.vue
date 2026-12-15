@@ -10,7 +10,7 @@
     <div class="w-auto border-b-2 border-grey-400 dark:border-grey-200" />
     <p class="pt-4 tablet:pt-6">
       I'm ready to start my next chapter! If you have an exciting opportunity to
-      share with me, connect with me on
+      share, find me on
       <InlineLink url="https://www.linkedin.com/in/lucassteer/"
         >LinkedIn</InlineLink
       >
@@ -19,7 +19,7 @@
         >lucassteer@gmail.com</InlineLink
       >.
     </p>
-    <p class="pt-2">Read on to learn more about my experiences so far...</p>
+    <p class="pt-2">Keep reading to learn about my experiences.</p>
   </div>
 </template>
 
