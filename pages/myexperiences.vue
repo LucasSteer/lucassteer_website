@@ -55,10 +55,19 @@ const experiences = [
     imgSrc: '/logos/BabylistLogo.png',
     ecRole: 'Software Engineer III',
     start: 'March 2026',
+    end: 'November 2026',
     location: 'Toronto, Ontario, Canada',
-    body: `I'm now working as a full-stack engineer with technologies like React, Ruby
-        on Rails, MySQL, and Redis over at Babylist. More information to come as I get
-        settled in and start to make an impact in my new role!`,
+    body: `At Babylist, I worked across the stack with technologies like React
+        + TypeScript in the web UI, Ruby on Rails + MySQL + Redis in the backend,
+        and Objective-C + Swift in iOS. I implemented features using multi-agent
+        orchestration and delivered projects in a variety of domains that impacted
+        millions of customers. I built a backend API which synced cached user data
+        to a 3rd party CRM that reduced costs on every transactional SMS sent. To
+        protect user privacy, I audited advertising payloads and stripped them of
+        PII before they were sent to platform partners. I also launched full-stack
+        product features (web + backend + iOS) like "RSVP by QR Code", which created
+        a new way for parents to share their Shower invites and increased guest RSVP
+        rate by 33%.`,
   },
   {
     company: 'Jobber',
@@ -153,7 +162,7 @@ const experiences = [
       implemented tech and user stories as the only dedicated front-end
       developer on a large, cross-functional, and cross-continental team. I
       also created a tailored migration plan from AngularJS 1.5 to 1.6 and a
-      proof of concept for unit testing our application (which, at the time,
+      proof of concept for unit testing the application (which, at the time,
       was relying primarily on manual testing).`,
   },
   {
