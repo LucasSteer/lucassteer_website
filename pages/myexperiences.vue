@@ -7,13 +7,12 @@
       v-for="(experience, experience_index) in experiences"
       :key="experience"
     >
-      <ExperienceCardConnecter v-if="experience_index !== 0" />
       <ExperienceCard
         :company="experience.company"
         :img-src="experience.imgSrc"
         :ec-role="experience.ecRole"
-        :start="experience.start"
-        :end="experience.end"
+        :start="`${experience.startMonth} ${experience.startYear}`"
+        :end="`${experience.endMonth} ${experience.endYear}`"
         :location="experience.location"
         :show-on-right="experience_index % 2 !== 0"
         :start-expanded="experience_index === 0"
@@ -23,11 +22,10 @@
             v-for="(promotion, promotion_index) in experience.promotions"
             :key="promotion"
           >
-            <ExperienceCardConnecter v-if="promotion_index !== 0" />
             <PromotionCard
               :ec-role="promotion.ecRole"
-              :start="promotion.start"
-              :end="promotion.end"
+              :start="`${promotion.startMonth} ${promotion.startYear}`"
+              :end="`${promotion.endMonth} ${promotion.endYear}`"
             >
               <div class="flex flex-col gap-2">
                 <p
@@ -38,6 +36,22 @@
                 </p>
               </div>
             </PromotionCard>
+            <template
+              v-if="promotion_index !== experience.promotions.length - 1"
+            >
+              <ExperienceCardConnecter />
+              <template
+                v-if="
+                  shouldShowYear(
+                    promotion,
+                    experience.promotions[promotion_index + 1]
+                  )
+                "
+              >
+                <YearBubble :year="promotion.startYear" />
+                <ExperienceCardConnecter />
+              </template>
+            </template>
           </template>
         </template>
         <div class="flex flex-col gap-2" v-else>
@@ -46,11 +60,23 @@
           </p>
         </div>
       </ExperienceCard>
+      <template v-if="experience_index !== experiences.length - 1">
+        <ExperienceCardConnecter />
+        <template
+          v-if="shouldShowYear(experience, experiences[experience_index + 1])"
+        >
+          <YearBubble :year="experience.startYear" />
+          <ExperienceCardConnecter />
+        </template>
+      </template>
     </template>
   </div>
 </template>
 
 <script setup>
+import ExperienceCardConnecter from '~/components/ExperienceCardConnecter.vue';
+import YearBubble from '~/components/YearBubble.vue';
+
 useHead({
   title: 'My Experiences | Lucas Steer',
   meta: [
@@ -67,8 +93,10 @@ const experiences = [
     company: 'Babylist',
     imgSrc: '/logos/BabylistLogo.png',
     ecRole: 'Software Engineer III',
-    start: 'March 2026',
-    end: 'November 2026',
+    startMonth: 'March',
+    startYear: '2026',
+    endMonth: 'November',
+    endYear: '2026',
     location: 'Toronto, Ontario, Canada',
     body: [
       `At Babylist, I worked across the stack with technologies like React
@@ -89,8 +117,10 @@ const experiences = [
     company: 'Jobber',
     imgSrc: '/logos/JobberLogo.png',
     ecRole: 'Software Engineer II',
-    start: 'September 2024',
-    end: 'March 2026',
+    startMonth: 'September',
+    startYear: '2024',
+    endMonth: 'March',
+    endYear: '2026',
     location: 'Toronto, Ontario, Canada',
     body: [
       `While at Jobber, I worked as a full-stack engineer with React + TypeScript
@@ -106,14 +136,18 @@ const experiences = [
     company: 'Avanade',
     imgSrc: '/logos/AvanadeLogo.png',
     ecRole: 'Full-Stack Developer',
-    start: 'January 2020',
-    end: 'September 2024',
+    startMonth: 'January',
+    startYear: '2020',
+    endMonth: 'September',
+    endYear: '2024',
     location: 'Toronto, Ontario, Canada',
     promotions: [
       {
         ecRole: 'Consultant',
-        start: 'December 2021',
-        end: 'September 2024',
+        startMonth: 'December',
+        startYear: '2021',
+        endMonth: 'September',
+        endYear: '2024',
         body: [
           `In my role as a full-stack developer at the Consultant level, I
             worked as a front-end engineer, a technical architect, a business systems
@@ -132,8 +166,10 @@ const experiences = [
       },
       {
         ecRole: 'Senior Analyst',
-        start: 'December 2020',
-        end: 'December 2021',
+        startMonth: 'December',
+        startYear: '2020',
+        endMonth: 'December',
+        endYear: '2021',
         body: [
           `As a Senior Analyst, I worked as the technical lead on a project where
           we used Vue and Tailwind to develop a framework for building SPAs. I
@@ -147,8 +183,10 @@ const experiences = [
       },
       {
         ecRole: 'Analyst',
-        start: 'January 2020',
-        end: 'December 2020',
+        startMonth: 'January',
+        startYear: '2020',
+        endMonth: 'December',
+        endYear: '2020',
         body: [
           `At the Analyst level, I worked as a front-end developer working with
           Vue. I started on this role fresh out of the University of Guelph and
@@ -166,8 +204,10 @@ const experiences = [
     company: 'CAAT Pension Plan',
     imgSrc: '/logos/CAATPensionPlanLogo.png',
     ecRole: 'Software Developer (Summer Student)',
-    start: 'May 2019',
-    end: 'August 2019',
+    startMonth: 'May',
+    startYear: '2019',
+    endMonth: 'August',
+    endYear: '2019',
     location: 'Toronto, Ontario, Canada',
     body: [
       `At CAAT Pension Plan, myself and another summer student created the
@@ -182,8 +222,10 @@ const experiences = [
     company: 'CGI',
     imgSrc: '/logos/CGILogo.png',
     ecRole: 'Software Engineer (Co-op)',
-    start: 'May 2018',
-    end: 'August 2018',
+    startMonth: 'May',
+    startYear: '2018',
+    endMonth: 'August',
+    endYear: '2018',
     location: 'Markham, Ontario, Canada',
     body: [
       `As a software engineer at CGI I performed technical analyses, code
@@ -199,8 +241,10 @@ const experiences = [
     company: 'Jibestream',
     imgSrc: '/logos/JibestreamLogo.png',
     ecRole: 'Developer (Co-op)',
-    start: 'January 2018',
-    end: 'March 2018',
+    startMonth: 'January',
+    startYear: '2018',
+    endMonth: 'March',
+    endYear: '2018',
     location: 'Toronto, Ontario, Canada',
     body: [
       `Jibestream exposed me to modern front-end web development as a co-op
@@ -215,8 +259,10 @@ const experiences = [
     company: 'Confederation Freezers',
     imgSrc: '/logos/ConfederationFreezersLogo.png',
     ecRole: 'Application Developer (Co-op)',
-    start: 'May 2017',
-    end: 'August 2017',
+    startMonth: 'May',
+    startYear: '2017',
+    endMonth: 'August',
+    endYear: '2017',
     location: 'Brampton, Ontario, Canada',
     body: [
       `Confederation Freezers allowed me to work as a developer for the first
@@ -232,8 +278,10 @@ const experiences = [
     company: 'eSentire',
     imgSrc: '/logos/eSentireLogo.png',
     ecRole: 'Technical Writer (Co-op)',
-    start: 'May 2016',
-    end: 'December 2016',
+    startMonth: 'May',
+    startYear: '2016',
+    endMonth: 'December',
+    endYear: '2016',
     location: 'Cambridge, Ontario, Canada',
     body: [
       `As a technical writer at eSentire I was responsible for translating the
@@ -247,4 +295,11 @@ const experiences = [
     ],
   },
 ];
+
+function shouldShowYear(newerExperience, olderExperience) {
+  return (
+    newerExperience.startYear != olderExperience.endYear ||
+    olderExperience.startYear != olderExperience.endYear
+  );
+}
 </script>
