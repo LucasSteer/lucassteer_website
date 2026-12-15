@@ -36,22 +36,10 @@
                 </p>
               </div>
             </PromotionCard>
-            <template
-              v-if="promotion_index !== experience.promotions.length - 1"
-            >
-              <ExperienceCardConnecter />
-              <template
-                v-if="
-                  shouldShowYear(
-                    promotion,
-                    experience.promotions[promotion_index + 1]
-                  )
-                "
-              >
-                <YearBubble :year="promotion.startYear" />
-                <ExperienceCardConnecter />
-              </template>
-            </template>
+            <ExperienceTransition
+              :experience_index="promotion_index"
+              :experiences="experience.promotions"
+            />
           </template>
         </template>
         <div class="flex flex-col gap-2" v-else>
@@ -60,23 +48,15 @@
           </p>
         </div>
       </ExperienceCard>
-      <template v-if="experience_index !== experiences.length - 1">
-        <ExperienceCardConnecter />
-        <template
-          v-if="shouldShowYear(experience, experiences[experience_index + 1])"
-        >
-          <YearBubble :year="experience.startYear" />
-          <ExperienceCardConnecter />
-        </template>
-      </template>
+      <ExperienceTransition
+        :experience_index="experience_index"
+        :experiences="experiences"
+      />
     </template>
   </div>
 </template>
 
 <script setup>
-import ExperienceCardConnecter from '~/components/ExperienceCardConnecter.vue';
-import YearBubble from '~/components/YearBubble.vue';
-
 useHead({
   title: 'My Experiences | Lucas Steer',
   meta: [
@@ -295,11 +275,4 @@ const experiences = [
     ],
   },
 ];
-
-function shouldShowYear(newerExperience, olderExperience) {
-  return (
-    newerExperience.startYear != olderExperience.endYear ||
-    olderExperience.startYear != olderExperience.endYear
-  );
-}
 </script>
