@@ -1,6 +1,6 @@
 <template>
   <div
-    class="desktop:w-7/12 shadow-card rounded-lg forced-colors:border-4 forced-colors:border-systemColors-ButtonBorder dark:shadow-none dark:border-4 dark:border-grey-400"
+    class="desktop:w-7/12 shadow-card px-2 rounded-lg forced-colors:border-4 forced-colors:border-systemColors-ButtonBorder dark:shadow-none dark:border-4 dark:border-grey-400"
     :class="{
       'desktop:ml-auto': showOnRight,
       'pb-4': isExpanded,
@@ -8,13 +8,13 @@
   >
     <h2>
       <button
-        class="group w-full text-left cursor-pointer px-6 tablet:px-4 rounded-t-lg hover:bg-grey-50 focus:bg-grey-50 active:bg-grey-100 dark:hover:bg-zinc-700 dark:focus:bg-zinc-700 dark:active:bg-zinc-600"
+        class="group w-full text-left cursor-pointer px-4 rounded-t-lg hover:bg-grey-50 focus:bg-grey-50 active:bg-grey-100 dark:hover:bg-zinc-700 dark:focus:bg-zinc-700 dark:active:bg-zinc-600"
         @click="isExpanded = !isExpanded"
         :aria-controls="accordionId"
         :aria-expanded="isExpanded ? 'true' : 'false'"
       >
         <div
-          class="flex flex-row items-center justify-between border-grey-400 py-4 tablet:px-8"
+          class="flex flex-row items-center justify-between border-grey-400 py-4 px-2 tablet:px-8"
         >
           <div class="flex flex-row items-center">
             <img
@@ -48,7 +48,7 @@
           </svg>
         </div>
         <div
-          class="w-auto scale-x-0 mx-4 transform-gpu border-b-2 border-grey-400 dark:border-grey-200 transition-transform motion-reduce:transition-none duration-300"
+          class="w-auto scale-x-0 tablet:mx-4 transform-gpu border-b-2 border-grey-400 dark:border-grey-200 transition-transform motion-reduce:transition-none duration-300"
           :class="{ 'scale-x-100': isExpanded }"
         ></div>
       </button>
@@ -56,7 +56,7 @@
     <AccordionWrapper :id="accordionId">
       <div class="px-4" v-show="isExpanded">
         <div
-          class="mx-4 mt-4 flex flex-col gap-2 tablet:flex-row tablet:items-center tablet:justify-between"
+          class="mt-4 tablet:mx-4 flex flex-col gap-2 tablet:flex-row tablet:items-center tablet:justify-between"
         >
           <timeline-badge :start="start" :end="end" />
           <div class="flex flex-row items-center gap-1 tablet:gap-2">
@@ -74,7 +74,7 @@
             <p class="text-base tablet:text-lg">{{ location }}</p>
           </div>
         </div>
-        <div class="pt-4 px-2 tablet:px-4 tablet:pt-6 tablet:pb-4">
+        <div class="pt-4 tablet:px-4 tablet:pt-6 tablet:pb-4">
           <slot />
         </div>
       </div>
