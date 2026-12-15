@@ -1,7 +1,7 @@
 <template>
   <PageHeader text="My Projects" />
   <div
-    class="mx-auto grid gap-12 p-12 tablet:gap-8 tablet:p-8"
+    class="mx-auto grid gap-12 px-12 pt-12 pb-16 tablet:gap-8 tablet:px-8 tablet:pt-8 tablet:pb-12"
     :class="{
       'desktop:grid-cols-2': projects.length >= 2, // fewer items than columns looks weird without context
       'desktop:w-7/12': projects.length == 1, // fitting to container is too large for desktop
