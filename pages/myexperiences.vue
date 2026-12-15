@@ -1,8 +1,7 @@
 <template>
   <PageHeader text="My Experiences" />
-  <div class="flex flex-col px-4 py-4 tablet:py-8">
-    <LookingForWorkCard />
-    <ExperienceCardConnecter />
+  <div class="flex flex-col px-4 pt-4 pb-8 tablet:pt-8 tablet:pb-12">
+    <LookingForWorkCard class="mb-8" />
     <template
       v-for="(experience, experience_index) in experiences"
       :key="experience"
